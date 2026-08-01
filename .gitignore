@@ -1,0 +1,11 @@
+node_modules
+dist
+.vite
+*.local
+.env
+.env.*
+!.env.example
+convex/_generated
+src/convex/_generated
+*.tsbuildinfo
+.DS_Store
