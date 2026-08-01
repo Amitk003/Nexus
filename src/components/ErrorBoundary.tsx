@@ -36,7 +36,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           </h2>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
             An unexpected error interrupted this page. If it keeps happening,
-            please let us know — we&rsquo;ll fix it fast.
+            please let us know -- we will fix it fast.
           </p>
           {this.state.error && (
             <pre className="mt-4 max-w-lg overflow-auto rounded-lg border border-border/70 bg-secondary/40 p-3 text-left text-xs text-muted-foreground">

@@ -9,8 +9,8 @@ export default function Footer() {
           <div>
             <p className="font-display text-xl font-semibold text-foreground">Nexus</p>
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-              A dead-simple, SMS-first capacity network for food pantries, shelters
-              and mutual-aid sites. Built for a hackathon — use it, improve it.
+              A simple, SMS-first capacity network for food pantries, shelters,
+              and mutual-aid sites. Free and open-source.
             </p>
           </div>
           <div>
@@ -27,15 +27,15 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><MessageSquareText className="h-4 w-4" /> Twilio (SMS)</li>
               <li className="flex items-center gap-2"><MapPinned className="h-4 w-4" /> Leaflet + OpenStreetMap</li>
-              <li className="flex items-center gap-2"><Globe2 className="h-4 w-4" /> SF orgs &amp; open data (see README)</li>
+              <li className="flex items-center gap-2"><Globe2 className="h-4 w-4" /> SF orgs and open data (see docs)</li>
               <li className="flex items-center gap-2"><HeartHandshake className="h-4 w-4" /> shadcn/ui, Lucide, Framer Motion, Convex</li>
             </ul>
           </div>
         </div>
         <div className="mt-8 rounded-xl border border-amber-600/25 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-800 dark:text-amber-300">
           <strong>Disclaimer:</strong> Nexus is a community tool, not an official city
-          service. Statuses are self-reported by providers and may be out of date —
-          always call the site directly to confirm availability. No personal data is
+          service. Statuses are self-reported by providers and may be out of date.
+          Always call the site directly to confirm availability. No personal data is
           collected from people seeking help.
         </div>
       </div>

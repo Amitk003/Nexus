@@ -10,10 +10,10 @@ import { useDocumentTitle } from "../lib/hooks";
 import type { StatusKind } from "../convex/parser";
 import type { Id } from "../convex/_generated/dataModel";
 
-const STATUS_OPTIONS: { value: StatusKind; label: string; hint: string; emoji: string }[] = [
-  { value: "open", label: "Open", hint: "Serving people right now", emoji: "\ud83d\udfe2" },
-  { value: "limited", label: "Limited", hint: "Low stock / few spots left", emoji: "\ud83d\udfe1" },
-  { value: "closed", label: "Closed", hint: "Not serving right now", emoji: "\ud83d\udd34" },
+const STATUS_OPTIONS: { value: StatusKind; label: string; hint: string; color: string }[] = [
+  { value: "open", label: "Open", hint: "Serving people right now", color: "bg-emerald-500" },
+  { value: "limited", label: "Limited", hint: "Low stock / few spots left", color: "bg-amber-500" },
+  { value: "closed", label: "Closed", hint: "Not serving right now", color: "bg-red-500" },
 ];
 
 const UNIT_OPTIONS = ["", "meals", "boxes", "bags", "beds", "people", "families"];
@@ -82,14 +82,13 @@ export default function Provider() {
             Provider update form
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The web form is the backup path \u2014 most providers will text instead. Same
-            engine, same live board, same timestamps. No account needed for this prototype.
+            The web form is the backup path -- most providers will text instead. Same
+            engine, same live board, same timestamps. No account needed.
           </p>
         </div>
       </section>
 
       <section className="container-nx grid gap-8 py-10 lg:grid-cols-5">
-        {/* Form */}
         <div className="lg:col-span-3">
           {done ? (
             <Card className="p-6 text-center">
@@ -121,10 +120,10 @@ export default function Provider() {
                   <Skeleton className="h-10" />
                 ) : (
                   <Select id="site-select" value={resourceId} onChange={(e) => setResourceId(e.target.value)} required>
-                    <option value="" disabled>Select your site\u2026</option>
+                    <option value="" disabled>Select your site...</option>
                     {resources.map((r) => (
                       <option key={r._id} value={r._id}>
-                        {r.name} \u00b7 {r.neighborhood}
+                        {r.name} / {r.neighborhood}
                       </option>
                     ))}
                   </Select>
@@ -152,8 +151,9 @@ export default function Provider() {
                           : "border-border hover:border-ring/30"
                       }`}
                     >
-                      <p className="text-sm font-bold text-foreground">
-                        {opt.emoji} {opt.label}
+                      <p className="text-sm font-bold text-foreground flex items-center gap-2">
+                        <span className={`inline-block h-3 w-3 rounded-full ${opt.color}`} />
+                        {opt.label}
                       </p>
                       <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{opt.hint}</p>
                     </button>
@@ -179,7 +179,7 @@ export default function Provider() {
                   <label htmlFor="unit" className="mb-1.5 block text-sm font-semibold text-foreground">Unit</label>
                   <Select id="unit" value={unit} onChange={(e) => setUnit(e.target.value)}>
                     {UNIT_OPTIONS.map((u) => (
-                      <option key={u} value={u}>{u || "\u2014 none \u2014"}</option>
+                      <option key={u} value={u}>{u || "-- none --"}</option>
                     ))}
                   </Select>
                 </div>
@@ -212,13 +212,12 @@ export default function Provider() {
 
               <Button type="submit" size="lg" disabled={!resourceId || submitting} className="w-full">
                 <Send className="h-4 w-4" />
-                {submitting ? "Publishing\u2026" : "Publish status"}
+                {submitting ? "Publishing..." : "Publish status"}
               </Button>
             </form>
           )}
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <CardHeader>
@@ -227,7 +226,7 @@ export default function Provider() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>Text your site&rsquo;s registered phone with a one-liner:</p>
+              <p>Text your site's registered phone with a one-liner:</p>
               <div className="space-y-1.5 rounded-lg border border-border/70 bg-secondary/40 p-3 font-mono text-xs text-foreground/90">
                 <p>MEALS 24 till 8pm</p>
                 <p>SHELTER 3 beds</p>
@@ -238,7 +237,7 @@ export default function Provider() {
               <p className="text-xs">
                 You get an instant confirmation text back. Try it live in the{" "}
                 <Link to="/inbox" className="font-semibold text-primary hover:underline">
-                  demo inbox \u2192
+                  demo inbox
                 </Link>
               </p>
             </CardContent>
@@ -250,7 +249,7 @@ export default function Provider() {
             </CardHeader>
             <CardContent className="space-y-2 text-sm leading-relaxed text-muted-foreground">
               <p>
-                The #1 problem with help networks isn&rsquo;t missing data \u2014 it&rsquo;s{" "}
+                The #1 problem with help networks is not missing data -- it is{" "}
                 <em>silently stale</em> data. Every Nexus card shows how old a status is,
                 and the network surfaces it as Live, Fresh, Aging, or Unconfirmed.
               </p>

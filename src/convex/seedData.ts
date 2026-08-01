@@ -3,7 +3,7 @@ import { ResourceType } from "./parser";
 /**
  * Seed data: 12 real, currently operating San Francisco community resources.
  *
- * Sources (credited in README):
+ * Sources (credited in docs):
  *  - org websites / public directories for St. Anthony's, GLIDE, Project Open
  *    Hand, Martin de Porres, St. Vincent de Paul SF, SF-Marin Food Bank,
  *    Excelsior Community Food Pantry (Mission Bay Community Church),
@@ -40,7 +40,7 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7829,
     lng: -122.4116,
     phone: "(415) 241-2600",
-    hours: "Daily lunch 10:00 AM – 1:30 PM",
+    hours: "Daily lunch 10:00 AM - 1:30 PM",
     notes: "Walk-in hot meals, no referral needed.",
     website: "https://www.stanthonysf.org",
     keywords: ["ANTHONY", "ANTHONYS", "DINING"],
@@ -54,7 +54,7 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7852,
     lng: -122.4086,
     phone: "(415) 674-6000",
-    hours: "Breakfast 7:30–9 AM · Lunch 11:30 AM–1 PM · Dinner 4–5 PM",
+    hours: "Breakfast 7:30-9 AM / Lunch 11:30 AM-1 PM / Dinner 4-5 PM",
     notes: "Three hot meals daily, all welcome.",
     website: "https://glide.org",
     keywords: ["GLIDE", "GLIDES"],
@@ -68,8 +68,8 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7844,
     lng: -122.4192,
     phone: "(415) 447-2300",
-    hours: "Tue 9 AM–4 PM · Wed–Fri 11 AM–4 PM",
-    notes: "Groceries + medically tailored meals by enrollment.",
+    hours: "Tue 9 AM-4 PM, Wed-Fri 11 AM-4 PM",
+    notes: "Groceries and medically tailored meals by enrollment.",
     website: "https://www.openhand.org",
     keywords: ["OPEN HAND", "OPENHAND", "OHS"],
   },
@@ -82,7 +82,7 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7645,
     lng: -122.4083,
     phone: "(415) 552-0240",
-    hours: "Mon–Sat 12–2 PM (closed Sun)",
+    hours: "Mon-Sat 12-2 PM (closed Sun)",
     notes: "Community lunch, dignity first.",
     website: "https://www.martindeporres.org",
     keywords: ["MARTIN", "PORRES", "MDP"],
@@ -110,7 +110,7 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7575,
     lng: -122.393,
     phone: "(415) 282-1900",
-    hours: "Shop floor 11 AM–3 PM, Mon–Fri",
+    hours: "Shop floor 11 AM-3 PM, Mon-Fri",
     notes: "Neighbor choice pantry; check website for eligibility.",
     website: "https://www.sfmfoodbank.org",
     keywords: ["SF MARIN", "MARIN", "FOOD BANK"],
@@ -124,8 +124,8 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7192,
     lng: -122.4125,
     phone: "(415) 787-4751",
-    hours: "Sat 10 AM–12:30 PM",
-    notes: "Bag groceries + produce, all ages.",
+    hours: "Sat 10 AM-12:30 PM",
+    notes: "Bag groceries and produce, all ages.",
     website: "https://missionbaycc.org",
     keywords: ["EXCELSIOR", "SILVER", "ECFP"],
   },
@@ -133,12 +133,12 @@ export const SEED_RESOURCES: SeedResource[] = [
     name: "The Free Farm Stand",
     slug: "free-farm-stand",
     type: "pantry",
-    address: "Parque Niños Unidos, 23rd St & Treat Ave, San Francisco, CA 94110",
+    address: "Parque Ninos Unidos, 23rd St and Treat Ave, San Francisco, CA 94110",
     neighborhood: "Mission",
     lat: 37.7538,
     lng: -122.4107,
     phone: "(415) 684-8493",
-    hours: "Sun 11:30 AM–12:30 PM (seasonal)",
+    hours: "Sun 11:30 AM-12:30 PM (seasonal)",
     notes: "Free fresh produce, first-come first-served.",
     website: "https://www.thefreefarm.org",
     keywords: ["FREE FARM", "FARM STAND", "PRODUCE"],
@@ -152,8 +152,8 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7574,
     lng: -122.4187,
     phone: "(415) 321-2612",
-    hours: "Mon–Fri 9 AM–5 PM",
-    notes: "Family shelter + housing support; call intake.",
+    hours: "Mon-Fri 9 AM-5 PM",
+    notes: "Family shelter and housing support; call intake.",
     website: "https://www.hamiltonfamilies.org",
     keywords: ["HAMILTON", "FAMILIES"],
   },
@@ -166,8 +166,8 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7785,
     lng: -122.4137,
     phone: "(415) 644-0504",
-    hours: "Mon–Fri 9 AM–5 PM",
-    notes: "Family shelter intake + support services.",
+    hours: "Mon-Fri 9 AM-5 PM",
+    notes: "Family shelter intake and support services.",
     website: "https://www.compass-sf.org",
     keywords: ["COMPASS"],
   },
@@ -180,7 +180,7 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7845,
     lng: -122.4193,
     phone: "(415) 292-3400",
-    hours: "Mon–Fri 9 AM–5 PM",
+    hours: "Mon-Fri 9 AM-5 PM",
     notes: "Free/low-cost primary care, walk-ins welcome.",
     website: "https://www.sfchc.org",
     keywords: ["COMMUNITY HEALTH", "SFCHC", "CLINIC", "POLK"],
@@ -194,8 +194,8 @@ export const SEED_RESOURCES: SeedResource[] = [
     lat: 37.7204,
     lng: -122.4028,
     phone: "(415) 822-1441",
-    hours: "Mon–Fri 8 AM–5 PM",
-    notes: "Senior services + food market programs.",
+    hours: "Mon-Fri 8 AM-5 PM",
+    notes: "Senior services and food market programs.",
     keywords: ["DAVIS", "SENIOR", "BAYVIEW"],
   },
 ];
@@ -217,6 +217,6 @@ export const SEED_PROVIDER_PHONES = [
 
 export const HELP_REPLY =
   "Nexus help:\n" +
-  "• Update your site: \"MEALS 24 till 8pm\", \"SHELTER 3 beds\", \"CLOSED\", \"OPEN till 6\"\n" +
-  "• Check what's open: text STATUS, or STATUS <neighborhood>\n" +
-  "• This is a community tool — always call the site to confirm.";
+  "  Update your site: \"MEALS 24 till 8pm\", \"SHELTER 3 beds\", \"CLOSED\", \"OPEN till 6\"\n" +
+  "  Check what is open: text STATUS, or STATUS <neighborhood>\n" +
+  "  This is a community tool -- always call the site to confirm.";

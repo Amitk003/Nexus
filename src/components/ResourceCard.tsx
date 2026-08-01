@@ -19,11 +19,11 @@ export interface ResourceCardData {
 }
 
 export const TYPE_ICON: Record<ResourceType, string> = {
-  meals: "🍽️",
-  pantry: "🧺",
-  shelter: "🛏️",
-  clinic: "🩺",
-  mutual_aid: "🤝",
+  meals: "[M]",
+  pantry: "[P]",
+  shelter: "[S]",
+  clinic: "[C]",
+  mutual_aid: "[MA]",
 };
 
 export const TYPE_LABEL: Record<ResourceType, string> = {
@@ -66,13 +66,13 @@ export default function ResourceCard({
           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
             <MapPin className="h-3 w-3 shrink-0" />
             <span className="truncate">{site.neighborhood}</span>
-            <span className="text-border">·</span>
+            <span className="text-border">/</span>
             <span className="truncate">{TYPE_LABEL[site.type]}</span>
           </p>
           {site.capacityText && (
             <p className="mt-1.5 text-sm font-medium text-foreground/90">
               {site.capacityText}
-              {site.untilText ? ` · until ${site.untilText}` : ""}
+              {site.untilText ? ` / until ${site.untilText}` : ""}
             </p>
           )}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">

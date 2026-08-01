@@ -77,7 +77,7 @@ export default function Inbox() {
         {
           id: ++idRef.current,
           from: "nexus",
-          text: "\u26a0\ufe0f Something went wrong sending that message. Try again.",
+          text: "!  Something went wrong sending that message. Try again.",
           time: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
         },
       ]);
@@ -95,7 +95,7 @@ export default function Inbox() {
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Text as a provider or as the public, right here in the browser. Every message
-            runs through the <em>exact same parser and engine</em> as the Twilio webhook \u2014
+            runs through the <em>exact same parser and engine</em> as the Twilio webhook --
             what you see is precisely what a real phone would receive.
           </p>
         </div>
@@ -116,10 +116,10 @@ export default function Inbox() {
                 className="input-nx max-w-[220px] py-1.5 text-xs"
                 aria-label="Select sender"
               >
-                <option value="public">\ud83d\udcf1 Public (anyone)</option>
+                <option value="public">[phone] Public (anyone)</option>
                 {providers?.map((p) => (
                   <option key={p.resourceId} value={p.providerPhone ?? ""}>
-                    \ud83c\udfe2 {p.name}
+                    [site] {p.name}
                   </option>
                 ))}
               </select>
@@ -203,7 +203,7 @@ export default function Inbox() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && send(text)}
-                placeholder="Type a text message\u2026"
+                placeholder="Type a text message..."
                 className="input-nx"
                 aria-label="Type a text message"
               />
@@ -228,7 +228,7 @@ export default function Inbox() {
             </ol>
             <p className="mt-3 rounded-lg bg-accent/15 p-3 text-xs leading-relaxed text-accent-foreground">
               <strong>Demo tip:</strong> open the <a href="/board" className="font-semibold underline">live board</a> in another
-              tab, then update a provider here \u2014 the board updates instantly thanks to
+              tab, then update a provider here -- the board updates instantly thanks to
               Convex reactive queries.
             </p>
           </Card>

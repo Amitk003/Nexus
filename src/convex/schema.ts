@@ -17,7 +17,7 @@ export const resourceTypeValues = v.union(
 );
 
 /**
- * Nexus data model — deliberately tiny.
+ * Nexus data model -- deliberately tiny.
  *
  * `resources` holds the static directory info plus the *current* (denormalized)
  * status so the live board is a single cheap read. `statusUpdates` is the

@@ -17,14 +17,12 @@ function PhoneMock() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="relative mx-auto w-[300px]"
     >
-      {/* Glow */}
       <div className="absolute -inset-6 rounded-[3rem] bg-primary/15 blur-2xl" />
       <div className="relative rounded-[2.6rem] border-[10px] border-foreground/90 bg-background shadow-lift">
-        {/* notch */}
         <div className="absolute left-1/2 top-2 h-4 w-24 -translate-x-1/2 rounded-full bg-foreground/90" />
         <div className="flex flex-col gap-2.5 px-4 pb-5 pt-10">
           <div className="rounded-xl border border-border/60 bg-secondary/50 px-3 py-2 text-[10px] text-muted-foreground">
-            Nexus · Demo SMS — text us anytime
+            Nexus / Demo SMS -- text us anytime
           </div>
           <div className="flex justify-start">
             <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3 py-2 text-xs text-secondary-foreground shadow-sm">
@@ -33,7 +31,7 @@ function PhoneMock() {
           </div>
           <div className="flex justify-end">
             <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-xs text-primary-foreground shadow-sm">
-              🟢 St. Anthony&apos;s updated: OPEN · 24 meals · until 8pm. Confirmed 3:42 PM.
+              [OPEN] St. Anthony&apos;s updated: OPEN / 24 meals / until 8pm. Confirmed 3:42 PM.
             </div>
           </div>
           <div className="flex justify-start">
@@ -43,7 +41,7 @@ function PhoneMock() {
           </div>
           <div className="flex justify-end">
             <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-xs text-primary-foreground shadow-sm">
-              🟢 SVDP South Shelter updated: OPEN · 3 beds. Confirmed 3:47 PM.
+              [OPEN] SVDP South Shelter updated: OPEN / 3 beds. Confirmed 3:47 PM.
             </div>
           </div>
           <div className="flex justify-start">
@@ -53,18 +51,12 @@ function PhoneMock() {
           </div>
           <div className="flex justify-end">
             <div className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-xs leading-relaxed text-primary-foreground shadow-sm">
-              {`Open now (3:48 PM):
-🟢 St. Anthony's · 4 min ago
-🟢 GLIDE · 9 min ago
-🟡 Project Open Hand · 17 min ago
-🟢 SVDP South · 5 min ago
-
-Text STATUS <area> to filter · HELP for help.`}
+              {"Open now (3:48 PM):\n[OPEN] St. Anthony's / 4 min ago\n[OPEN] GLIDE / 9 min ago\n[LIMITED] Project Open Hand / 17 min ago\n[OPEN] SVDP South / 5 min ago\n\nText STATUS <area> to filter / HELP for help."}
             </div>
           </div>
           <div className="mt-1 flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
             <span className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-emerald-500" />
-            Live · updates appear everywhere instantly
+            Live / updates appear everywhere instantly
           </div>
         </div>
       </div>
@@ -78,7 +70,7 @@ export default function Landing() {
   const seed = useMutation(api.resources.seedIfEmpty);
   const seededRef = useRef(false);
 
-  useDocumentTitle(null); // "Nexus" only
+  useDocumentTitle(null);
 
   useEffect(() => {
     if (resources !== undefined && resources.length === 0 && !seededRef.current) {
@@ -97,24 +89,23 @@ export default function Landing() {
   const steps = [
     {
       icon: <MessageSquareText className="h-5 w-5" />,
-      title: "1 · Providers text",
-      body: "Pantry staff, shelter workers, mutual-aid coordinators text one line: \u201cMEALS 24 till 8pm\u201d. Under 20 seconds, no app, no training.",
+      title: "1. Providers text",
+      body: "Pantry staff, shelter workers, mutual-aid coordinators text one line: MEALS 24 till 8pm. Under 20 seconds, no app, no training.",
     },
     {
       icon: <Radio className="h-5 w-5" />,
-      title: "2 · We parse & publish",
-      body: "The message becomes a status card with capacity, notes and a \u201clast confirmed\u201d timestamp \u2014 live on the board for everyone.",
+      title: "2. We parse and publish",
+      body: "The message becomes a status card with capacity, notes and a last confirmed timestamp -- live on the board for everyone.",
     },
     {
       icon: <Eye className="h-5 w-5" />,
-      title: "3 · Anyone checks",
+      title: "3. Anyone checks",
       body: "People text STATUS or open the web board to see who has capacity right now. Coordinators stop calling around.",
     },
   ];
 
   return (
     <div>
-      {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_10%,hsl(var(--accent)/0.18),transparent),radial-gradient(50%_40%_at_10%_20%,hsl(var(--primary)/0.14),transparent)]" />
         <div className="container-nx relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
@@ -126,32 +117,31 @@ export default function Landing() {
             >
               <span className="chip-nx mb-5">
                 <Sparkles className="h-3.5 w-3.5 text-accent-foreground" />
-                Hackathon prototype · Community Resource Matching
+                Community resource matching
               </span>
               <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Your neighborhood&rsquo;s help network,{" "}
+                Your neighborhood&apos;s help network,{" "}
                 <span className="text-primary">one text away</span>.
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Food pantries, shelters and mutual-aid sites update their capacity by
-                texting a short message. Everyone else sees the live picture instantly \u2014
+                texting a short message. Everyone else sees the live picture instantly --
                 no more outdated sheets, chaotic group chats, or phone tag.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link to="/board">
                   <Button size="lg">
-                    See what&rsquo;s open now <ArrowRight className="h-4 w-4" />
+                    See what&apos;s open now <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link to="/provider">
                   <Button size="lg" variant="outline">
-                    I run a site \u2014 update it
+                    I run a site -- update it
                   </Button>
                 </Link>
               </div>
             </motion.div>
 
-            {/* Live stats strip */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -187,7 +177,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ---------- How it works ---------- */}
       <section className="border-t border-border/60 bg-secondary/30 py-16">
         <div className="container-nx">
           <div className="mx-auto max-w-2xl text-center">
@@ -195,7 +184,7 @@ export default function Landing() {
               Replace the phone tag with a text
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              The status quo \u2014 Google Sheets, WhatsApp chaos, callback marathons \u2014 fails
+              The status quo -- Google Sheets, WhatsApp chaos, callback marathons -- fails
               exactly when it matters most. Nexus makes the update loop nearly free.
             </p>
           </div>
@@ -220,7 +209,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ---------- Live preview ---------- */}
       <section className="py-16">
         <div className="container-nx">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -230,11 +218,11 @@ export default function Landing() {
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Seeded with {resources?.length ?? 0} real San Francisco community sites.
-                Statuses are self-reported \u2014 confirm before you travel.
+                Statuses are self-reported -- confirm before you travel.
               </p>
             </div>
             <Link to="/board" className="text-sm font-semibold text-primary hover:underline">
-              Open the full board \u2192
+              Open the full board -&gt;
             </Link>
           </div>
 
@@ -264,7 +252,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ---------- Provider CTA ---------- */}
       <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_20%,hsl(var(--accent)/0.25),transparent)]" />
         <div className="container-nx relative grid items-center gap-10 lg:grid-cols-2">
@@ -307,17 +294,16 @@ export default function Landing() {
                 className="flex items-center justify-between rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-3 backdrop-blur"
               >
                 <span className="font-mono text-sm">{ex}</span>
-                <span className="text-[11px] text-primary-foreground/70">\u2192 parses to a live status</span>
+                <span className="text-[11px] text-primary-foreground/70">parses to a live status</span>
               </motion.div>
             ))}
             <p className="pt-2 text-center text-xs text-primary-foreground/70">
-              Unknown messages always get a helpful reply \u2014 never silence.
+              Unknown messages always get a helpful reply -- never silence.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ---------- FAQ / trust ---------- */}
       <section className="py-16">
         <div className="container-nx mx-auto max-w-3xl">
           <h2 className="text-center font-display text-3xl font-bold tracking-tight text-foreground">
@@ -327,7 +313,7 @@ export default function Landing() {
             {[
               {
                 q: "How do I know a status is current?",
-                a: "Every card shows a \u201clast confirmed\u201d timestamp with a freshness color \u2014 Live (<15 min), Fresh (<1 hr), Aging, or Unconfirmed (>6 hrs). Stale sites are never hidden, because hiding them is how people get let down.",
+                a: 'Every card shows a "last confirmed" timestamp with a freshness color -- Live (<15 min), Fresh (<1 hr), Aging, or Unconfirmed (>6 hrs). Stale sites are never hidden, because hiding them is how people get let down.',
               },
               {
                 q: "Who can update a site?",
@@ -335,17 +321,17 @@ export default function Landing() {
               },
               {
                 q: "What about people without smartphones?",
-                a: "The whole system runs over plain SMS. No app, no data plan beyond texting \u2014 that\u2019s the point. The Twilio webhook and the in-app demo inbox share the exact same engine.",
+                a: "The whole system runs over plain SMS. No app, no data plan beyond texting -- that is the point. The Twilio webhook and the in-app demo inbox share the exact same engine.",
               },
               {
                 q: "Is this an official service?",
-                a: "No. Nexus is a community tool for hackathon demonstration. Always call the site directly to confirm availability. See the disclaimer in the footer.",
+                a: "No. Nexus is a community tool. Always call the site directly to confirm availability. See the disclaimer in the footer.",
               },
             ].map((f) => (
               <details key={f.q} className="card-nx group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-foreground">
                   {f.q}
-                  <span className="text-muted-foreground transition-transform group-open:rotate-45">\uff0b</span>
+                  <span className="text-muted-foreground transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </details>
@@ -355,13 +341,13 @@ export default function Landing() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-center">
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" />
-              {stats ? `${stats.total} sites \u00b7 ${new Set(resources?.map((r) => r.neighborhood)).size} neighborhoods \u00b7 last network update ${timeAgo(stats.lastNetworkUpdate)}` : "\u2026"}
+              {stats ? `${stats.total} sites / ${new Set(resources?.map((r) => r.neighborhood)).size} neighborhoods / last network update ${timeAgo(stats.lastNetworkUpdate)}` : "..."}
             </span>
-            <span className="text-xs text-muted-foreground">\u00b7</span>
+            <span className="text-xs text-muted-foreground">/</span>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               {resources?.length
                 ? `Types: ${[...new Set(resources.map((r) => r.type))].map((t) => TYPE_LABEL[t]).join(", ")}`
-                : "\u2026"}
+                : "..."}
             </span>
           </div>
         </div>

@@ -73,7 +73,7 @@ http.route({
       return replyXml("Hi! Text HELP to see how Nexus works, or STATUS to see what's open.");
     }
 
-    // Optional signature validation — enabled once TWILIO_AUTH_TOKEN is set.
+    // Optional signature validation -- enabled once TWILIO_AUTH_TOKEN is set.
     const authToken = process.env.TWILIO_AUTH_TOKEN;
     if (authToken) {
       const ok = await validTwilioSignature(

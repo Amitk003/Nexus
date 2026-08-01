@@ -1,5 +1,5 @@
 /**
- * Nexus SMS parser — pure, deterministic, regex-first.
+ * Nexus SMS parser -- pure, deterministic, regex-first.
  *
  * Intentionally NOT an LLM: providers are busy, messages arrive in bursts,
  * and the parser must never hang or cost money per message. A strict keyword

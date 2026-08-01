@@ -34,7 +34,7 @@ export default function History() {
             Status history
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            The last {updates?.length ?? 0} status updates across the network \u2014 patterns
+            The last {updates?.length ?? 0} status updates across the network -- patterns
             show up fast: who stays open, who runs out, who goes quiet.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by source">
@@ -85,7 +85,7 @@ export default function History() {
                     <span className="text-sm font-semibold text-foreground">{u.resourceName}</span>
                     {u.capacityText && (
                       <span className="text-xs text-muted-foreground">
-                        \u00b7 {u.capacityText}{u.untilText ? ` until ${u.untilText}` : ""}
+                         . {u.capacityText}{u.untilText ? ` until ${u.untilText}` : ""}
                       </span>
                     )}
                   </div>
